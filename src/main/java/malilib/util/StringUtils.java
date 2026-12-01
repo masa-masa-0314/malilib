@@ -519,7 +519,14 @@ public class StringUtils
 
             if (server != null)
             {
-                return server.serverIP.trim().replace(':', '_');
+                String safeName = FileNameUtils.generateSimpleSafeFileName(server.serverIP.trim().replace(':', '_'));
+
+                if (FileNameUtils.doesFileNameContainIllegalCharacters(safeName))
+                {
+                    return "unknown_server";
+                }
+
+                return safeName;
             }
         }
 

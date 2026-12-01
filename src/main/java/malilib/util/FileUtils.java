@@ -677,6 +677,50 @@ public class FileUtils
     }
 
     /**
+     * Checks whether {@code target} resolves strictly inside {@code baseDir}
+     * after converting both to absolute normalized paths.
+     */
+    public static boolean isPathWithinDirectory(@Nullable Path baseDir, @Nullable Path target)
+    {
+        if (baseDir == null || target == null)
+        {
+            return false;
+        }
+
+        Path normalizedBase = baseDir.toAbsolutePath().normalize();
+        Path normalizedTarget = target.toAbsolutePath().normalize();
+        return normalizedTarget.startsWith(normalizedBase) && normalizedTarget.equals(normalizedBase) == false;
+    }
+
+    /**
+     * Resolves {@code relativePath} against {@code baseDir} and ensures the
+     * resulting normalized path stays strictly inside {@code baseDir}.
+     * Returns {@code null} if the path is invalid or escapes {@code baseDir}.
+     */
+    @Nullable
+    public static Path resolveWithinDirectory(@Nullable Path baseDir, @Nullable String relativePath)
+    {
+        if (baseDir == null || relativePath == null || relativePath.isEmpty())
+        {
+            return null;
+        }
+
+        try
+        {
+            Path normalizedBase = baseDir.toAbsolutePath().normalize();
+            Path resolved = normalizedBase.resolve(relativePath).normalize();
+
+            if (resolved.startsWith(normalizedBase) && resolved.equals(normalizedBase) == false)
+            {
+                return resolved;
+            }
+        }
+        catch (Exception ignore) {}
+
+        return null;
+    }
+
+    /**
      * Reads the given file as a String.
      * @param file the file to read
      * @param maxFileSize only read the file if it's at most this size. Use -1 for no limit.

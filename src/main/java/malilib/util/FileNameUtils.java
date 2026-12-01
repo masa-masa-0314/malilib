@@ -17,6 +17,11 @@ public class FileNameUtils
      */
     public static boolean doesFileNameContainIllegalCharacters(String filename)
     {
+        if (filename == null || filename.isEmpty() || ".".equals(filename) || "..".equals(filename))
+        {
+            return true;
+        }
+
         for (int i = 0; i < filename.length(); ++i)
         {
             char c = filename.charAt(i);
