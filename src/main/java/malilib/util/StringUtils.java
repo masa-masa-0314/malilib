@@ -9,8 +9,6 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import javax.annotation.Nullable;
-import com.mumfrey.liteloader.LiteMod;
-import com.mumfrey.liteloader.core.LiteLoader;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
@@ -21,6 +19,8 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.event.ClickEvent;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.ModContainer;
 
 import malilib.MaLiLib;
 import malilib.MaLiLibConfigs;
@@ -63,11 +63,11 @@ public class StringUtils
     {
         try
         {
-            LiteMod mod = LiteLoader.getInstance().getMod(modId);
+            ModContainer mod = Loader.instance().getIndexedModList().get(modId);
 
             if (mod != null)
             {
-                return mod.getVersion();
+                return mod.getDisplayVersion();
             }
         }
         catch (Exception ignore) {}

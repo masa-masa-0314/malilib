@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.WorldClient;
 
+import malilib.config.ConfigManagerImpl;
 import malilib.event.dispatch.ClientWorldChangeEventDispatcherImpl;
 import malilib.event.dispatch.TickEventDispatcherImpl;
 import malilib.registry.Registry;
@@ -44,5 +45,11 @@ public abstract class MinecraftMixin
     {
         ((ClientWorldChangeEventDispatcherImpl) Registry.CLIENT_WORLD_CHANGE_EVENT_DISPATCHER).onWorldLoadPost(this.worldBefore, worldClientIn);
         this.worldBefore = null;
+    }
+
+    @Inject(method = "shutdownMinecraftApplet", at = @At("HEAD"))
+    private void onShutdown(CallbackInfo ci)
+    {
+        ((ConfigManagerImpl) Registry.CONFIG_MANAGER).saveIfDirty();
     }
 }

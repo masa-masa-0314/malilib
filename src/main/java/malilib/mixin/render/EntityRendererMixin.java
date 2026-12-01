@@ -45,7 +45,8 @@ public abstract class EntityRendererMixin
 
     @Inject(method = "updateCameraAndRender(FJ)V", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiScreen;drawScreen(IIF)V",
+            target = "Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V",
+            remap = false,
             shift = Shift.AFTER))
     private void onRenderScreenPost(float tickDelta, long nanoTime, CallbackInfo ci)
     {
