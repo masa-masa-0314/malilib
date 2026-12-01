@@ -16,7 +16,8 @@
 		"input.MinecraftMixin",
 		"network.MixinNetHandlerPlayClient",
 		"render.EntityRendererMixin",
-		"render.GuiScreenMixin"
+		"render.GuiScreenMixin",
+		"render.LocaleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
