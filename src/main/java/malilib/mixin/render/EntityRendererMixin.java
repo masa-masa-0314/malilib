@@ -42,17 +42,4 @@ public abstract class EntityRendererMixin
             ((RenderEventDispatcherImpl) Registry.RENDER_EVENT_DISPATCHER).onRenderGameOverlayPost();
         }
     }
-
-    @Inject(method = "updateCameraAndRender(FJ)V", at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V",
-            remap = false,
-            shift = Shift.AFTER))
-    private void onRenderScreenPost(float tickDelta, long nanoTime, CallbackInfo ci)
-    {
-        if (this.mc.world != null && this.mc.player != null)
-        {
-            ((RenderEventDispatcherImpl) Registry.RENDER_EVENT_DISPATCHER).onRenderScreenPost(tickDelta);
-        }
-    }
 }
